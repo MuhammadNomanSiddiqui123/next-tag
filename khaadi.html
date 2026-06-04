@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXRTAG Electronics Store</title>
+
+ 
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f5f7fa;
+      overflow-x:hidden;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+    /* SECTION TITLE */
+
+    .section-title{
+      text-align:center;
+      font-size:40px;
+      margin:70px 0 40px;
+      color:#0f172a;
+    }
+
+    
+
+    /* CATEGORY SECTION */
+
+    .categories{
+      width:100%;
+      padding:0 7%;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .category-card{
+      position:relative;
+      overflow:hidden;
+      border-radius:20px;
+      height:300px;
+      cursor:pointer;
+    }
+
+    .category-card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:0.5s;
+    }
+
+    .category-card:hover img{
+      transform:scale(1.1);
+    }
+
+    .category-overlay{
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,0.5);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .category-overlay h2{
+      color:white;
+      font-size:32px;
+    }
+
+    /* PRODUCTS */
+
+    .products{
+      width:100%;
+      padding:0 7% 80px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .product-card{
+      background:white;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      transition:0.4s;
+    }
+
+    .product-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .product-image{
+      width:100%;
+      height:250px;
+      overflow:hidden;
+      background:#f8fafc;
+    }
+
+    .product-image img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      transition:0.4s;
+    }
+
+    .product-card:hover .product-image img{
+      transform:scale(1.1);
+    }
+
+    .product-info{
+      padding:20px;
+    }
+
+    .product-info h3{
+      margin-bottom:10px;
+      color:#0f172a;
+    }
+
+    .product-info p{
+      color:#64748b;
+      font-size:14px;
+      margin-bottom:15px;
+      line-height:1.5;
+    }
+
+    .price{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .price h2{
+      color:#0284c7;
+      font-size:24px;
+    }
+
+    .buy-btn{
+      padding:10px 18px;
+      background:#0f172a;
+      color:white;
+      border:none;
+      border-radius:30px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .buy-btn:hover{
+      background:#38bdf8;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:991px){
+      .navbar{
+        flex-direction:column;
+        gap:20px;
+      }
+
+      .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero-content h1{
+        font-size:45px;
+      }
+
+      .hero-content p{
+        font-size:17px;
+      }
+    }
+
+    @media(max-width:600px){
+      .search-box{
+        width:100%;
+      }
+
+      .hero-content h1{
+        font-size:35px;
+      }
+
+      .section-title{
+        font-size:30px;
+      }
+
+      .category-overlay h2{
+        font-size:24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- PRODUCTS -->
+
+  <h1 class="section-title" id="products">Top Selling Products</h1>
+
+  <section class="products" id="productContainer">
+
+    <!-- PRODUCT 1 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics87.jpg">
+      </div>
+
+      <div class="product-info">
+        <h4>KAT001ME Kitchen Machine Attachment, Aluminum</h4>
+
+        <div class="price">
+          <h2>PKR 22499</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 2 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics88.jpg">
+      </div>
+
+      <div class="product-info">
+        <h4>Chef/XL AT312 Citrus Juice Attachment - Silver & White</h4>
+
+        <div class="price">
+          <h2>PKR 5699</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 3 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics89.jpg">
+      </div>
+
+      <div class="product-info">
+        <h4>All-in-One Blender & Food Processor, 10-in-1 Professional Blender</h4>
+
+        <div class="price">
+          <h2>PKR 8899</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 4 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics15.jpg">
+      </div>
+
+      <div class="product-info">
+        <h4>Black Longline Kurta</h4>
+        <div class="price">
+          <h2>PKR 8499</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 5 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics52.webp">
+      </div>
+
+      <div class="product-info">
+        <h4>Raw Silk Pants</h4>
+
+        <div class="price">
+          <h2>PKR 9199</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 6 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics53.webp">
+      </div>
+
+      <div class="product-info">
+       <h4>Raw Silk Pants</h4>
+
+        <div class="price">
+          <h2>PKR 4499</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 7 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics54.webp">
+      </div>
+
+      <div class="product-info">
+        <h4>Fabric 3 piece </h4>
+
+        <div class="price">
+          <h2>PKR 12999</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 8 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics55.webp">
+      </div>
+
+      <div class="product-info">
+       <h4>Fabrics 3 piece</h4>
+
+        <div class="price">
+          <h2>PKR 14299</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 9 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics56.webp">
+      </div>
+
+      <div class="product-info">
+        <h4>Black Longline Kurta</h4>
+
+        <div class="price">
+          <h2>PKR 5899</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 10 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics57.webp">
+      </div>
+
+      <div class="product-info">
+     <h4>Peach Cambric Kurta</h4>
+        <div class="price">
+          <h2>PKR 9999</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 11 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics58.webp" >
+      </div>
+
+      <div class="product-info">
+        <h4>Lawn Tailored 3-Piece</h4>
+        <div class="price">
+          <h2>PKR 24399</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 12 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics59.webp">
+      </div>
+
+      <div class="product-info">
+<h4>Short Cambric Kurta</h4>
+        <div class="price">
+          <h2>PKR 18999</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 13 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics60.webp">
+      </div>
+
+      <div class="product-info">
+       <h4>Textured Cotton Kurta</h4>
+
+        <div class="price">
+          <h2>PKR 11499</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    function searchProduct(){
+
+      let input = document.getElementById('searchInput').value.toLowerCase();
+
+      let products = document.querySelectorAll('.product-card');
+
+      products.forEach(product => {
+
+        let title = product.querySelector('h3').innerText.toLowerCase();
+
+        if(title.includes(input)){
+          product.style.display = 'block';
+        }
+        else{
+          product.style.display = 'none';
+        }
+
+      });
+
+    }
+
+  </script>
+
+</body>
+</html>

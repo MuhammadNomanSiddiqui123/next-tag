@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXRTAG Electronics Store</title>
+
+ 
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f5f7fa;
+      overflow-x:hidden;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+    /* SECTION TITLE */
+
+    .section-title{
+      text-align:center;
+      font-size:40px;
+      margin:70px 0 40px;
+      color:#0f172a;
+    }
+
+    
+
+    /* CATEGORY SECTION */
+
+    .categories{
+      width:100%;
+      padding:0 7%;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .category-card{
+      position:relative;
+      overflow:hidden;
+      border-radius:20px;
+      height:300px;
+      cursor:pointer;
+    }
+
+    .category-card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:0.5s;
+    }
+
+    .category-card:hover img{
+      transform:scale(1.1);
+    }
+
+    .category-overlay{
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,0.5);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .category-overlay h2{
+      color:white;
+      font-size:32px;
+    }
+
+    /* PRODUCTS */
+
+    .products{
+      width:100%;
+      padding:0 7% 80px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .product-card{
+      background:white;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      transition:0.4s;
+    }
+
+    .product-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .product-image{
+      width:100%;
+      height:250px;
+      overflow:hidden;
+      background:#f8fafc;
+    }
+
+    .product-image img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      transition:0.4s;
+    }
+
+    .product-card:hover .product-image img{
+      transform:scale(1.1);
+    }
+
+    .product-info{
+      padding:20px;
+    }
+
+    .product-info h3{
+      margin-bottom:10px;
+      color:#0f172a;
+    }
+
+    .product-info p{
+      color:#64748b;
+      font-size:14px;
+      margin-bottom:15px;
+      line-height:1.5;
+    }
+
+    .price{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .price h2{
+      color:#0284c7;
+      font-size:24px;
+    }
+
+    .buy-btn{
+      padding:10px 18px;
+      background:#0f172a;
+      color:white;
+      border:none;
+      border-radius:30px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .buy-btn:hover{
+      background:#38bdf8;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:991px){
+      .navbar{
+        flex-direction:column;
+        gap:20px;
+      }
+
+      .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero-content h1{
+        font-size:45px;
+      }
+
+      .hero-content p{
+        font-size:17px;
+      }
+    }
+
+    @media(max-width:600px){
+      .search-box{
+        width:100%;
+      }
+
+      .hero-content h1{
+        font-size:35px;
+      }
+
+      .section-title{
+        font-size:30px;
+      }
+
+      .category-overlay h2{
+        font-size:24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- PRODUCTS -->
+
+  <h1 class="section-title" id="products">Top Selling Products</h1>
+
+  <section class="products" id="productContainer">
+
+    <!-- PRODUCT 1 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics23.jpg">
+      </div>
+
+      <div class="product-info">
+      <h4>Renotemy Baby Girl Dress Toddler Girl Clothes Summer Outfits Gifts Cotton Sundress Infant Dresses for Girls with Hat</h4>
+
+        <div class="price">
+          <h2>PKR 4699</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 2 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics24.jpg">
+      </div>
+
+      <div class="product-info">
+        <h4>The Children's Place Baby Girls' and Toddler Short Sleeve Fashion Dress</h4>
+
+        <div class="price">
+          <h2>PKR 3499</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 3 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics25.jpg">
+      </div>
+
+      <div class="product-info">
+       <h4>Stelle Girls Short Sleeve Dress Summer Kids Toddler Skater Twirl A Line Solid Color T-Shirt Dress for School Casual 3-12 Y</h4>
+
+        <div class="price">
+          <h2>PKR 5399</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 4 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics26.jpg">
+      </div>
+
+      <div class="product-info">
+      <h4>NZRVAWS Toddler Baby Boy Clothes 3 6 9 12 18 Months 2 3T Summer Spring Polo Shirt Shorts Sleeves Set Button Outfits 2 PCS</h4>
+
+        <div class="price">
+          <h2>PKR 4299</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 5 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics27.jpg">
+      </div>
+
+      <div class="product-info">
+      <h4>Boarnseorl Baby Boys Pants Sets, Infant Toddler Gentleman Outfits</h4>
+        <div class="price">
+          <h2>PKR 2299</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 6 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="PIC19.webp">
+      </div>
+
+      <div class="product-info">
+   <h4>Boarnseorl Baby Boys Pants Sets, Infant Toddler Gentleman Outfits</h4>
+
+        <div class="price">
+          <h2>PKR 5699</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 7 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics28.jpg">
+      </div>
+
+      <div class="product-info">
+        <h4>SANMIO Baby Boy Clothes Suits Infant Gentleman Outfit Collared Dress</h4>
+
+        <div class="price">
+          <h2>PKR 2099</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 8-->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics29.jpg">
+      </div>
+
+      <div class="product-info">
+   <h4>2 Pack Girls Dress Summer A Line Crewneck Kids Short Sleeve Loose Twirl Casual Skater Beach Dress for 5-14 Years</h4>
+
+        <div class="price">
+          <h2>PKR 9199</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 9 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics34.jpg">
+      </div>
+
+      <div class="product-info">
+        <h3>White Relaxed Straight Baggy Loose Bottom Trouser For Men</h3>
+
+        <div class="price">
+          <h2>PKR 1999</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 10 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics30.jpg">
+      </div>
+
+      <div class="product-info">
+       <h4>Arshiner Girl's Contrast Mesh Puff Long Sleeve High Waist A Line Short Dress with Pockets for 6-13 Years</h4>
+        <div class="price">
+          <h2>PKR 8999</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 11 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics33.jpg" >
+      </div>
+
+      <div class="product-info">
+        <h4>Boys Short Sleeve Dress Shirts Classic Button Down Shirt for Kids Formal Wear School Uniform Size 2-20</h4>
+        <div class="price">
+          <h2>PKR 19299</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 12 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics31.jpg">
+      </div>
+
+      <div class="product-info">
+        <h4>Boys Suit 5-Piece & 4-Piece Vest Set with Tie+Bowtie+Suspenders| Regular & Husky Fit</h4>
+
+        <div class="price">
+          <h2>PKR 7899</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 13 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics32.jpg">
+      </div>
+
+      <div class="product-info">
+        <h4>Boys Suits Kids Dress Vest Pants Set Ring Bearer Outfit, 5 Piece Formal Suit Set with Shirt,Necktie and Bow Tie</h4>
+        <div class="price">
+          <h2>PKF 14199</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    function searchProduct(){
+
+      let input = document.getElementById('searchInput').value.toLowerCase();
+
+      let products = document.querySelectorAll('.product-card');
+
+      products.forEach(product => {
+
+        let title = product.querySelector('h3').innerText.toLowerCase();
+
+        if(title.includes(input)){
+          product.style.display = 'block';
+        }
+        else{
+          product.style.display = 'none';
+        }
+
+      });
+
+    }
+
+  </script>
+
+</body>
+</html>
