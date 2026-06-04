@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXRTAG Electronics Store</title>
+
+ 
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f5f7fa;
+      overflow-x:hidden;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+    /* SECTION TITLE */
+
+    .section-title{
+      text-align:center;
+      font-size:40px;
+      margin:70px 0 40px;
+      color:#0f172a;
+    }
+
+    
+
+    /* CATEGORY SECTION */
+
+    .categories{
+      width:100%;
+      padding:0 7%;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .category-card{
+      position:relative;
+      overflow:hidden;
+      border-radius:20px;
+      height:300px;
+      cursor:pointer;
+    }
+
+    .category-card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:0.5s;
+    }
+
+    .category-card:hover img{
+      transform:scale(1.1);
+    }
+
+    .category-overlay{
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,0.5);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .category-overlay h2{
+      color:white;
+      font-size:32px;
+    }
+
+    /* PRODUCTS */
+
+    .products{
+      width:100%;
+      padding:0 7% 80px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .product-card{
+      background:white;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      transition:0.4s;
+    }
+
+    .product-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .product-image{
+      width:100%;
+      height:250px;
+      overflow:hidden;
+      background:#f8fafc;
+    }
+
+    .product-image img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      transition:0.4s;
+    }
+
+    .product-card:hover .product-image img{
+      transform:scale(1.1);
+    }
+
+    .product-info{
+      padding:20px;
+    }
+
+    .product-info h3{
+      margin-bottom:10px;
+      color:#0f172a;
+    }
+
+    .product-info p{
+      color:#64748b;
+      font-size:14px;
+      margin-bottom:15px;
+      line-height:1.5;
+    }
+
+    .price{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .price h2{
+      color:#0284c7;
+      font-size:24px;
+    }
+
+    .buy-btn{
+      padding:10px 18px;
+      background:#0f172a;
+      color:white;
+      border:none;
+      border-radius:30px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .buy-btn:hover{
+      background:#38bdf8;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:991px){
+      .navbar{
+        flex-direction:column;
+        gap:20px;
+      }
+
+      .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero-content h1{
+        font-size:45px;
+      }
+
+      .hero-content p{
+        font-size:17px;
+      }
+    }
+
+    @media(max-width:600px){
+      .search-box{
+        width:100%;
+      }
+
+      .hero-content h1{
+        font-size:35px;
+      }
+
+      .section-title{
+        font-size:30px;
+      }
+
+      .category-overlay h2{
+        font-size:24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- PRODUCTS -->
+
+  <h1 class="section-title" id="products">Top Selling Products</h1>
+
+  <section class="products" id="productContainer">
+
+    <!-- PRODUCT 1 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics10.jpg">
+      </div>
+
+      <div class="product-info">
+      <h4>WIHOLL Summer Dresses for Women Casual Tshirt Dress Midi Dresses Fashion Beach Vacation Clothes</h4>
+
+        <div class="price">
+          <h2>PKR 5299</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 2 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics11.jpg">
+      </div>
+
+      <div class="product-info">
+       <h4>WIHOLL Casual Dresses for Women Crewneck Sleeveless Tank Dress Summer Spring Boho Vacation Clothes
+4.24.2 out of 5 stars (962)</h4>
+
+        <div class="price">
+          <h2>PKR 9299</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 3 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics12.jpg">
+      </div>
+
+      <div class="product-info">
+    <h4>Muslim Dresses,Caftan Middle East Dress Islamics Robe Jalabiya Kaftan Full Length Dress Muslims Dress Party Dress</h4>
+
+        <div class="price">
+          <h2>PKR 9999</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 4 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics13.jpg">
+      </div>
+
+      <div class="product-info">
+       <h4>Muslim Dresses,Caftan Middle East Dress Islamics Robe Jalabiya Kaftan Full Length Dress Muslims Dress Party Dress</h4>
+
+        <div class="price">
+          <h2>PKR 10899</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 5-->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics14.jpg">
+      </div>
+
+      <div class="product-info">
+   <h4> Dresses,Dress Elegant Long Dress with Puff Sleeves Cardigan Kaftan Open Front Dress for Sprin</h4>
+
+        <div class="price">
+          <h2>PKR 12299</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 6-->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics15.jpg">
+      </div>
+
+      <div class="product-info">
+        <h4>Satin Party Dress Robe Abaya Muslim Women Elegant Solid Round Neck Bat Sleeves Loose Turban for Men Head</h4>
+
+        <div class="price">
+          <h2>PKR 8699</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 7-->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics16.jpg">
+      </div>
+
+      <div class="product-info">
+      <h4>Prien Muslim Dress For Women With Hijab, Abaya, Instant Prayer Clothes Set,</h4>
+
+        <div class="price">
+          <h2>PKR 13399</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 8 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics17.jpg">
+      </div>
+
+      <div class="product-info">
+       <h4>Dresses,Dress Elegant Long Dress with Puff Sleeves Cardigan Kaftan Open Front Dress for Spring</h4>
+
+        <div class="price">
+          <h2>PKR 6799</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 9 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics18.jpg">
+      </div>
+
+      <div class="product-info">
+     <h4>khalat Muslim Prayer Dress Abaya Solid One-Piece Hoodie Abaya Dress for Women Long Maxi Dress Islamic Dubai Jilbab</h4>
+
+        <div class="price">
+          <h2>PKR 14999</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 10 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics19.jpg">
+      </div>
+
+      <div class="product-info">
+    <h4>Women's Modest Hidden Adjustable Belt Oversized Abaya Muslim Dress Prayer Robes Kaftans</h4>
+        <div class="price">
+          <h2>PKR 18999</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 11 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics20.jpg" >
+      </div>
+
+      <div class="product-info">
+       <h4>WAYMAKER 2026 Women's Sexy V Neck Faux Wrap Ruffle Sleeve Ruched Bodycon Slit Cocktail Party Wedding Guest Dress</h4>
+        <div class="price">
+          <h2>PKR 12899</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 12 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics21.jpg">
+      </div>
+
+      <div class="product-info">
+      <h4>xxxiticat Women's Sequin Satin Dress Sleeveless Black Sparkly One Shoulder Split Ruched Silky Cocktail Party Midi Dresses</h4>
+
+        <div class="price">
+          <h2>PKR 39999</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 13 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pics22.jpg">
+      </div>
+
+      <div class="product-info">
+        <h4>Glitter Formal Dresses Long Evening Gowns Bodycon Mermaid Sparkly Sequin Boat Neck Cocktail Party Dress</h4>
+
+        <div class="price">
+          <h2>PKF 17499</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    function searchProduct(){
+
+      let input = document.getElementById('searchInput').value.toLowerCase();
+
+      let products = document.querySelectorAll('.product-card');
+
+      products.forEach(product => {
+
+        let title = product.querySelector('h3').innerText.toLowerCase();
+
+        if(title.includes(input)){
+          product.style.display = 'block';
+        }
+        else{
+          product.style.display = 'none';
+        }
+
+      });
+
+    }
+
+  </script>
+
+</body>
+</html>

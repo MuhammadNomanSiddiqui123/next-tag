@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXRTAG Electronics Store</title>
+
+ 
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f5f7fa;
+      overflow-x:hidden;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+    /* SECTION TITLE */
+
+    .section-title{
+      text-align:center;
+      font-size:40px;
+      margin:70px 0 40px;
+      color:#0f172a;
+    }
+
+    
+
+    /* CATEGORY SECTION */
+
+    .categories{
+      width:100%;
+      padding:0 7%;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .category-card{
+      position:relative;
+      overflow:hidden;
+      border-radius:20px;
+      height:300px;
+      cursor:pointer;
+    }
+
+    .category-card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:0.5s;
+    }
+
+    .category-card:hover img{
+      transform:scale(1.1);
+    }
+
+    .category-overlay{
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,0.5);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .category-overlay h2{
+      color:white;
+      font-size:32px;
+    }
+
+    /* PRODUCTS */
+
+    .products{
+      width:100%;
+      padding:0 7% 80px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .product-card{
+      background:white;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      transition:0.4s;
+    }
+
+    .product-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .product-image{
+      width:100%;
+      height:250px;
+      overflow:hidden;
+      background:#f8fafc;
+    }
+
+    .product-image img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      transition:0.4s;
+    }
+
+    .product-card:hover .product-image img{
+      transform:scale(1.1);
+    }
+
+    .product-info{
+      padding:20px;
+    }
+
+    .product-info h3{
+      margin-bottom:10px;
+      color:#0f172a;
+    }
+
+    .product-info p{
+      color:#64748b;
+      font-size:14px;
+      margin-bottom:15px;
+      line-height:1.5;
+    }
+
+    .price{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .price h2{
+      color:#0284c7;
+      font-size:24px;
+    }
+
+    .buy-btn{
+      padding:10px 18px;
+      background:#0f172a;
+      color:white;
+      border:none;
+      border-radius:30px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .buy-btn:hover{
+      background:#38bdf8;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:991px){
+      .navbar{
+        flex-direction:column;
+        gap:20px;
+      }
+
+      .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero-content h1{
+        font-size:45px;
+      }
+
+      .hero-content p{
+        font-size:17px;
+      }
+    }
+
+    @media(max-width:600px){
+      .search-box{
+        width:100%;
+      }
+
+      .hero-content h1{
+        font-size:35px;
+      }
+
+      .section-title{
+        font-size:30px;
+      }
+
+      .category-overlay h2{
+        font-size:24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- PRODUCTS -->
+
+  <h1 class="section-title" id="products">Top Selling Products</h1>
+
+  <section class="products" id="productContainer">
+
+    <!-- PRODUCT 1 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="PIC19.webp">
+      </div>
+
+      <div class="product-info">
+        <h3>BLACK LOOSE FIT CARGO JEANS</h3>
+        <p>Latest Apple flagship smartphone with A17 chip and powerful camera system.</p>
+
+        <div class="price">
+          <h2>PKR 2299</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 1 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="PIC19.webp">
+      </div>
+
+      <div class="product-info">
+        <h3>BLACK LOOSE FIT CARGO JEANS</h3>
+        <p>Latest Apple flagship smartphone with A17 chip and powerful camera system.</p>
+
+        <div class="price">
+          <h2>PKR 2299</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 1 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="PIC19.webp">
+      </div>
+
+      <div class="product-info">
+        <h3>BLACK LOOSE FIT CARGO JEANS</h3>
+        <p>Latest Apple flagship smartphone with A17 chip and powerful camera system.</p>
+
+        <div class="price">
+          <h2>PKR 2299</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 1 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="PIC19.webp">
+      </div>
+
+      <div class="product-info">
+        <h3>BLACK LOOSE FIT CARGO JEANS</h3>
+        <p>Latest Apple flagship smartphone with A17 chip and powerful camera system.</p>
+
+        <div class="price">
+          <h2>PKR 2299</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 1 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="PIC19.webp">
+      </div>
+
+      <div class="product-info">
+        <h3>BLACK LOOSE FIT CARGO JEANS</h3>
+        <p>Latest Apple flagship smartphone with A17 chip and powerful camera system.</p>
+
+        <div class="price">
+          <h2>PKR 2299</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 1 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="PIC19.webp">
+      </div>
+
+      <div class="product-info">
+        <h3>BLACK LOOSE FIT CARGO JEANS</h3>
+        <p>Latest Apple flagship smartphone with A17 chip and powerful camera system.</p>
+
+        <div class="price">
+          <h2>PKR 2299</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 1 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="PIC19.webp">
+      </div>
+
+      <div class="product-info">
+        <h3>BLACK LOOSE FIT CARGO JEANS</h3>
+        <p>Latest Apple flagship smartphone with A17 chip and powerful camera system.</p>
+
+        <div class="price">
+          <h2>PKR 2299</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+     <!-- PRODUCT 1 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="PIC19.webp">
+      </div>
+
+      <div class="product-info">
+        <h3>BLACK LOOSE FIT CARGO JEANS</h3>
+        <p>Latest Apple flagship smartphone with A17 chip and powerful camera system.</p>
+
+        <div class="price">
+          <h2>PKR 2299</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 2 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pic20.jpg">
+      </div>
+
+      <div class="product-info">
+        <h3>White Relaxed Straight Baggy Loose Bottom Trouser For Men</h3>
+
+        <div class="price">
+          <h2>PKR 1999</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 3 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pic21.webp">
+      </div>
+
+      <div class="product-info">
+        <h3>Printed Premium Anime Summer Cotton Half Sleeves O Neck T-Shirt For Men & Women
+</h3>
+        <div class="price">
+          <h2>PKR 999</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 4 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pic22.jpg" >
+      </div>
+
+      <div class="product-info">
+        <h3>Stylish Design Printed T Shirts For Men - Elevate Your Style With Stylish Printed T-Shirts- Premium Quality With Fine Stitching For Elegant Look</h3>
+        <div class="price">
+          <h2>PKR 1299</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 5 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="PIC 23.webp">
+      </div>
+
+      <div class="product-info">
+        <h3>New trendy fired printed black & white premium quality tracksuit for men and boys</h3>
+
+        <div class="price">
+          <h2>PKR 3999</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 6 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="PIC24.jpg">
+      </div>
+
+      <div class="product-info">
+        <h3>Hi printed T shirt For Men/women Summer Collection Soft jersy Fabric
+Ratings 80</h3>
+
+        <div class="price">
+          <h2>PKF 1499</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    function searchProduct(){
+
+      let input = document.getElementById('searchInput').value.toLowerCase();
+
+      let products = document.querySelectorAll('.product-card');
+
+      products.forEach(product => {
+
+        let title = product.querySelector('h3').innerText.toLowerCase();
+
+        if(title.includes(input)){
+          product.style.display = 'block';
+        }
+        else{
+          product.style.display = 'none';
+        }
+
+      });
+
+    }
+
+  </script>
+
+</body>
+</html>

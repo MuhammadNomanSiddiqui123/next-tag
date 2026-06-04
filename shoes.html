@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXRTAG Electronics Store</title>
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f5f7fa;
+      overflow-x:hidden;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    /* NAVBAR */
+
+    .navbar{
+      width:100%;
+      background:#0f172a;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 7%;
+      position:sticky;
+      top:0;
+      z-index:999;
+    }
+
+    .logo{
+      color:white;
+      font-size:32px;
+      font-weight:bold;
+    }
+
+    .logo span{
+      color:#38bdf8;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    .nav-links li a{
+      text-decoration:none;
+      color:white;
+      font-size:17px;
+      transition:0.3s;
+    }
+
+    .nav-links li a:hover{
+      color:#38bdf8;
+    }
+
+    /* SEARCH */
+
+    .search-box{
+      display:flex;
+      align-items:center;
+      background:white;
+      border-radius:30px;
+      overflow:hidden;
+      width:320px;
+    }
+
+    .search-box input{
+      border:none;
+      outline:none;
+      padding:12px 15px;
+      width:100%;
+      font-size:15px;
+    }
+
+    .search-box button{
+      border:none;
+      background:#38bdf8;
+      color:white;
+      padding:12px 18px;
+      cursor:pointer;
+      font-size:18px;
+    }
+
+    /* HERO */
+
+    .hero{
+      width:100%;
+      min-height:90vh;
+      background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+      url(logo00.jpg);
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+    }
+
+    .hero-content h1{
+      color:white;
+      font-size:65px;
+      margin-bottom:20px;
+    }
+
+    .hero-content p{
+      color:#e2e8f0;
+      font-size:20px;
+      margin-bottom:30px;
+    }
+
+    .hero-btn{
+      padding:15px 40px;
+      background:#38bdf8;
+      color:white;
+      text-decoration:none;
+      font-size:18px;
+      border-radius:50px;
+      transition:0.3s;
+    }
+
+    .hero-btn:hover{
+      background:#0284c7;
+    }
+
+    /* SECTION TITLE */
+
+    .section-title{
+      text-align:center;
+      font-size:40px;
+      margin:70px 0 40px;
+      color:#0f172a;
+    }
+
+    /* TOP BRANDS */
+
+    .brands{
+      width:100%;
+      padding:0 7%;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:25px;
+    }
+
+    .brand-card{
+      background:white;
+      padding:35px 20px;
+      border-radius:20px;
+      text-align:center;
+      transition:0.4s;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .brand-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .brand-card img{
+      width:100px;
+      height:100px;
+      object-fit:contain;
+      margin-bottom:15px;
+    }
+
+    .brand-card h3{
+      color:#0f172a;
+    }
+
+    /* CATEGORY SECTION */
+
+    .categories{
+      width:100%;
+      padding:0 7%;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .category-card{
+      position:relative;
+      overflow:hidden;
+      border-radius:20px;
+      height:300px;
+      cursor:pointer;
+    }
+
+    .category-card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:0.5s;
+    }
+
+    .category-card:hover img{
+      transform:scale(1.1);
+    }
+
+    .category-overlay{
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,0.5);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .category-overlay h2{
+      color:white;
+      font-size:32px;
+    }
+
+    /* PRODUCTS */
+
+    .products{
+      width:100%;
+      padding:0 7% 80px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .product-card{
+      background:white;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      transition:0.4s;
+    }
+
+    .product-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .product-image{
+      width:100%;
+      height:250px;
+      overflow:hidden;
+      background:#f8fafc;
+    }
+
+    .product-image img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      transition:0.4s;
+    }
+
+    .product-card:hover .product-image img{
+      transform:scale(1.1);
+    }
+
+    .product-info{
+      padding:20px;
+    }
+
+    .product-info h3{
+      margin-bottom:10px;
+      color:#0f172a;
+    }
+
+    .product-info p{
+      color:#64748b;
+      font-size:14px;
+      margin-bottom:15px;
+      line-height:1.5;
+    }
+
+    .price{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .price h2{
+      color:#0284c7;
+      font-size:24px;
+    }
+
+    .buy-btn{
+      padding:10px 18px;
+      background:#0f172a;
+      color:white;
+      border:none;
+      border-radius:30px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .buy-btn:hover{
+      background:#38bdf8;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:991px){
+      .navbar{
+        flex-direction:column;
+        gap:20px;
+      }
+
+      .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero-content h1{
+        font-size:45px;
+      }
+
+      .hero-content p{
+        font-size:17px;
+      }
+    }
+
+    @media(max-width:600px){
+      .search-box{
+        width:100%;
+      }
+
+      .hero-content h1{
+        font-size:35px;
+      }
+
+      .section-title{
+        font-size:30px;
+      }
+
+      .category-overlay h2{
+        font-size:24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar">
+    <div class="logo">NEX<span>TAG</span></div>
+
+    <ul class="nav-links">
+      <li><a href="navbar.html">Home</a></li>
+      <li><a href="#brands">Brands</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#products">Products</a></li>
+    </ul>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search Clothes...">
+      <button onclick="searchProduct()">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Top Clothing Collection</h1>
+      <p>Explore Premium Men Clothes, Woman Clothes, Kids and Baby Clothes</p>
+      <a href="#products" class="hero-btn">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- TOP BRANDS -->
+
+  <h1 class="section-title" id="brands">Top Brands</h1>
+
+  <section class="brands">
+
+    <div class="brand-card">
+      <img src="logo 1.png">
+      <a href="gulahmed.HTML"><h3>Gul Ahmed</h3></a>
+    </div>
+
+    <div class="brand-card">
+      <img src="logo 2.png">
+      <a href="khaadi.html"><h3>Khaadi</h3></a>
+      
+    </div>
+
+    <div class="brand-card">
+      <img src="logo 3.jpg">
+      <a href="hopscotch.html"> <h3>Hopscotch</h3></a>
+     
+    </div>
+
+    <div class="brand-card">
+      <img src="logo 4.png">
+      <a href="mothercare.html">  <h3>Mothercare</h3></a>
+    
+    </div>
+
+    <!-- <div class="brand-card">
+      <img src="h">
+      <h3>Sony</h3>
+    </div> -->
+
+  </section>
+
+  <!-- CATEGORIES -->
+
+  <h1 class="section-title" id="categories">Clothing Categories</h1>
+
+  <section class="categories">
+
+    <div class="category-card">
+      <img src="pic17.jpg">
+      <div class="category-overlay">
+       <a href="menclothing.html"><h2>Men Clothes</h2></a> 
+      </div>
+    </div>
+
+    <div class="category-card">
+      <img src="pic16.jpg">
+      <div class="category-overlay">
+        <a href="womanclothing.html"><h2>Woman Clothes</h2></a>
+      </div>
+    </div>
+
+    <div class="category-card">
+      <img src="pic15.jpg">
+      <div class="category-overlay">
+      <a href="kidsclothing.html"><h2>Kids Clothes</h2></a>  
+      </div>
+    </div>
+
+    <div class="category-card">
+      <img src="pic18.jpg">
+      <div class="category-overlay">
+       <a href="babyclothing.html"><h2>Baby Clothes</h2></a> 
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PRODUCTS -->
+
+  <h1 class="section-title" id="products">Top Selling Products</h1>
+
+  <section class="products" id="productContainer">
+
+    <!-- PRODUCT 1 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="PIC19.webp">
+      </div>
+
+      <div class="product-info">
+        <h3>BLACK LOOSE FIT CARGO JEANS</h3>
+        <p>Latest Apple flagship smartphone with A17 chip and powerful camera system.</p>
+
+        <div class="price">
+          <h2>PKR 2299</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 2 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pic20.jpg">
+      </div>
+
+      <div class="product-info">
+        <h3>White Relaxed Straight Baggy Loose Bottom Trouser For Men</h3>
+
+        <div class="price">
+          <h2>PKR 1999</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 3 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pic21.webp">
+      </div>
+
+      <div class="product-info">
+        <h3>Printed Premium Anime Summer Cotton Half Sleeves O Neck T-Shirt For Men & Women
+</h3>
+        <div class="price">
+          <h2>PKR 999</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 4 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="pic22.jpg" >
+      </div>
+
+      <div class="product-info">
+        <h3>Stylish Design Printed T Shirts For Men - Elevate Your Style With Stylish Printed T-Shirts- Premium Quality With Fine Stitching For Elegant Look</h3>
+        <div class="price">
+          <h2>PKR 1299</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 5 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="PIC 23.webp">
+      </div>
+
+      <div class="product-info">
+        <h3>New trendy fired printed black & white premium quality tracksuit for men and boys</h3>
+
+        <div class="price">
+          <h2>PKR 3999</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 6 -->
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="PIC24.jpg">
+      </div>
+
+      <div class="product-info">
+        <h3>Hi printed T shirt For Men/women Summer Collection Soft jersy Fabric
+Ratings 80</h3>
+
+        <div class="price">
+          <h2>PKF 1499</h2>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    function searchProduct(){
+
+      let input = document.getElementById('searchInput').value.toLowerCase();
+
+      let products = document.querySelectorAll('.product-card');
+
+      products.forEach(product => {
+
+        let title = product.querySelector('h3').innerText.toLowerCase();
+
+        if(title.includes(input)){
+          product.style.display = 'block';
+        }
+        else{
+          product.style.display = 'none';
+        }
+
+      });
+
+    }
+
+  </script>
+
+</body>
+</html>
